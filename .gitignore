@@ -1,0 +1,5 @@
+# never sync secrets or machine-local state
+.env
+*.key
+*.pem
+.DS_Store
