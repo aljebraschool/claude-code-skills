@@ -1,6 +1,6 @@
-# dotfiles
+# claude-code-skills
 
-Personal Claude Code setup, synced across machines.
+My personal Claude Code skills, synced across machines.
 
 ## What's here
 
@@ -10,8 +10,8 @@ Personal Claude Code setup, synced across machines.
 ## Install on a new PC
 
 ```bash
-git clone <this-repo-url> ~/dotfiles
-cd ~/dotfiles && ./install.sh
+git clone https://github.com/aljebraschool/claude-code-skills.git ~/claude-code-skills
+cd ~/claude-code-skills && ./install.sh
 ```
 
 `install.sh` symlinks each skill into `~/.claude/skills/`, so the files live here (one

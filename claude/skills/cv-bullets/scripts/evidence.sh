@@ -21,19 +21,23 @@ line() { printf '\n===== %s =====\n' "$1"; }
 line "AUTHOR FILTER"
 echo "matching (regex, case-insensitive): $AUTHOR"
 
+# -E (extended regex) so a multi-identity filter like "ridwan|aljebra|versavvy" works:
+# git treats | literally under its default basic regex, silently matching nothing.
+AFILTER=(--author="$AUTHOR" --regexp-ignore-case --extended-regexp)
+
 line "COMMIT COUNT (reachable from HEAD, no merges)"
-git log HEAD --author="$AUTHOR" --regexp-ignore-case --no-merges --oneline | wc -l
+git log HEAD "${AFILTER[@]}" --no-merges --oneline | wc -l
 
 line "COMMITS (newest first)"
-git log HEAD --author="$AUTHOR" --regexp-ignore-case --no-merges \
+git log HEAD "${AFILTER[@]}" --no-merges \
   --date=short --pretty="%ad %h %s"
 
 line "FILES THE AUTHOR TOUCHED (by number of their commits)"
-git log HEAD --author="$AUTHOR" --regexp-ignore-case --no-merges --name-only --pretty=format: \
+git log HEAD "${AFILTER[@]}" --no-merges --name-only --pretty=format: \
   | sed '/^$/d' | sort | uniq -c | sort -rn | head -40
 
 line "LANGUAGES / FILE TYPES IN THOSE FILES"
-git log HEAD --author="$AUTHOR" --regexp-ignore-case --no-merges --name-only --pretty=format: \
+git log HEAD "${AFILTER[@]}" --no-merges --name-only --pretty=format: \
   | sed '/^$/d' | sort -u | sed -n 's/.*\.\([A-Za-z0-9]\+\)$/\1/p' | sort | uniq -c | sort -rn
 
 line "COUNTABLE FACTS (verify before using in a bullet)"
