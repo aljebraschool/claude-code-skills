@@ -25,6 +25,21 @@ Full spec: `docs/project-spec.md`. Keep it updated when decisions change.
 - **Scalable and modular.** Keep domain- or source-specific data separate from the generic engine. Small functions, one job each.
 - **Tested.** Every new piece of logic gets tests, and every bug fix gets a test that would have caught it. Run the test command before saying something works, and show the result. Tests must not need the database or network.
 
+## Permanent rule: tooling and dependencies
+- **For every tool and library, default to the current best-in-class choice, not the old habit.**
+  This covers all of them — the packaging tool, web framework, HTTP client, data/ML libraries,
+  test runner, linter, anything. Before reaching for the familiar default, check what the
+  fastest, most secure, well-maintained option is today and use that. The test is proven
+  speed/security/maintenance — not novelty for its own sake, and not chasing an immature library.
+- **Say why a key dependency was chosen** in the "Key decisions" section, so the choice can be
+  revisited when something better appears.
+- **Examples of today's answers:** `uv` for Python packaging (`uv sync`, `uv add <pkg>`,
+  `--dev` for dev deps, `uv run`; not `pip`). These are current answers, not permanent rules —
+  when a clearly better option emerges, switch and note it.
+- **Prefer the latest stable versions** of dependencies; let the resolver pick the newest
+  compatible release, and keep the lockfile (`uv.lock`) as the reproducible record.
+- Python ≥ 3.12, `src/` layout.
+
 ## Permanent rule: git
 - **Never commit or push.** The user does all commits themselves.
 - **After each task:** list the files that changed and suggest a commit message, with ready-to-run `git add` / `git commit` commands.
