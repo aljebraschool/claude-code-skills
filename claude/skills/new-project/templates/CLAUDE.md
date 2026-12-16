@@ -23,6 +23,11 @@ Full spec: `docs/project-spec.md`. Keep it updated when decisions change.
 
 ## Permanent rule: code quality
 - **Scalable and modular.** Keep domain- or source-specific data separate from the generic engine. Small functions, one job each.
+- **DRY — search before you write.** Before adding any function, class, constant or module, search the codebase (by name *and* by what it does) for one that already does the job, and reuse or extend it instead of writing a second version. Add new code only when nothing fits. No copy-pasted logic — extract a shared helper the second time you need it. One source of truth for every rule, constant and config value. Keep the check cheap: a scoped grep by symbol or behaviour (not reading whole files), and maintain a short **shared-helpers index** under Architecture so this is a lookup, not a scan.
+- **Readable over clever.** Clear, intention-revealing names; obvious code beats a smart one-liner. Someone new should follow it in one pass.
+- **Build only what the spec needs (YAGNI).** No speculative abstraction or unused options; add structure when the need is real.
+- **Reproducible.** No hardcoded config or magic numbers — read them from one config/env. Pin dependencies via the lockfile. For any AI/ML work: set and record random seeds, pin model and dataset versions, and save the exact config with each run, so a result can be reproduced.
+- **Fail loudly.** Surface errors with context; never silently swallow an exception (the one exception is a documented, deliberate fallback).
 - **Tested.** Every new piece of logic gets tests, and every bug fix gets a test that would have caught it. Run the test command before saying something works, and show the result. Tests must not need the database or network.
 
 ## Permanent rule: tooling and dependencies
@@ -62,6 +67,10 @@ Full spec: `docs/project-spec.md`. Keep it updated when decisions change.
 ## Architecture
 <!-- Only the parts you cannot see from the code: why things are shaped this way,
      non-obvious boundaries, traps. -->
+
+### Shared helpers (the DRY index)
+<!-- A one-line entry per reusable helper/module and where it lives, so code is
+     reused by lookup instead of re-written. Add to it as shared code appears. -->
 
 ## Key decisions
 <!-- Each decision with its *why*, added as they are made. This is the record of
