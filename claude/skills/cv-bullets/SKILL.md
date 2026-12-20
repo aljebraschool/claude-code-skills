@@ -22,23 +22,33 @@ Never:
 
 ## Step 1 — Identify the user's commits
 
-Find who the user is in this repo. Check `git config user.name` / `user.email`, and
-ask the user for any other author names/emails they commit under (people often have
-several). Then list only their work:
+Do not assume the user's commits carry a recognisable name. People commit with git
+identity unset (so commits land under a default like `ubuntu` or `root`), with an old
+forgotten email, or as the only author of the repo. So start by seeing everyone:
 
 ```
-git log --author="<name-or-email>" --no-merges --date=short --pretty="%ad %h %s"
+git shortlog -sne --all          # or: scripts/evidence.sh   (no argument — discovery mode)
 ```
 
-If several identities, pass `--author` once per identity or a regex. Everything
-downstream uses only these commits.
+Then decide, with the user:
+- **One author only** → it is all theirs. Confirm ("this repo has one author, `X <y>` — is
+  that you?"), then treat every commit as the user's.
+- **Several authors** → show the list and ask which identities are theirs. An odd or
+  default-looking identity may still be them (git config was unset at the time) — let them claim it.
+- **Not a git repo, or no commits** → git cannot prove authorship. Fall back to reading the
+  working files (README, code, configs), build bullets from what the code shows, and tell the
+  user plainly that these rest on their own account of what they built, not on git evidence.
+
+Then gather evidence (Step 2) for the chosen identity: a regex of their identities, or `ALL`
+for a confirmed solo repo.
 
 ## Step 2 — Gather evidence (deterministic, from git)
 
-Run `scripts/evidence.sh "<author>"` (in this skill folder) for a structured brief:
-the user's commits, the files they touched, the languages/tools present, and countable
-facts (test counts, endpoint counts, package versions). If the script can't run, gather
-the same by hand with `git log`, `git show --stat`, and reading key files.
+Run `scripts/evidence.sh` (in this skill folder) for a structured brief. With no argument
+it lists every author (discovery). Pass a `"<regex>"` of the user's identities, or `ALL`
+for a confirmed solo repo, to get their commits, the files they touched, the languages/tools
+present, and countable facts (test counts, endpoint counts, package versions). If the script
+can't run, gather the same by hand with `git log`, `git show --stat`, and reading key files.
 
 **Verify authorship of anything you'll headline.** For a file behind a strong bullet:
 ```
