@@ -28,7 +28,7 @@ Full spec: `docs/project-spec.md`. Keep it updated when decisions change.
 - **Build only what the spec needs (YAGNI).** No speculative abstraction or unused options; add structure when the need is real.
 - **Reproducible.** No hardcoded config or magic numbers — read them from one config/env. Pin dependencies via the lockfile. For any AI/ML work: set and record random seeds, pin model and dataset versions, and save the exact config with each run, so a result can be reproduced.
 - **Fail loudly.** Surface errors with context; never silently swallow an exception (the one exception is a documented, deliberate fallback).
-- **Tested.** Every new piece of logic gets tests, and every bug fix gets a test that would have caught it. Run the test command before saying something works, and show the result. Tests must not need the database or network.
+- **Tested.** Every new piece of logic gets tests, and every bug fix gets a test that would have caught it. Run the test command before saying something works, and show the result. Keep the core unit tests fast and isolated — no database or network needed to run them; cover those paths with separate integration tests.
 
 ## Permanent rule: tooling and dependencies
 - **For every tool and library, default to the current best-in-class choice, not the old habit.**
@@ -48,7 +48,7 @@ Full spec: `docs/project-spec.md`. Keep it updated when decisions change.
 ## Permanent rule: git
 - **Never commit or push.** The user does all commits themselves.
 - **After each task:** list the files that changed and suggest a commit message, with ready-to-run `git add` / `git commit` commands.
-- **Never push to `main`.** The user works on their own branch; changes reach `main` through a pull request so colleagues can review them.
+- **Never push to `main`.** The user works on their own branch; changes reach `main` through a pull request, so they are reviewed before they land (solo or on a team).
 
 ## Permanent rule: credentials
 - **Never copy, print, or overwrite credentials.** Never edit or write `.env`. Never show password or key values.

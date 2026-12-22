@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: Scaffold a new AI/Python project with the user's standard structure, rules and security baked in. Use when the user wants to start a new project, bootstrap a repo, set up the base structure, or "set up a new project". Spec-driven — builds only the parts the project actually needs. Pairs with the project-spec skill.
+description: Scaffold a new AI/Python project with a clean, modern structure, engineering rules and security baked in. Use when the user wants to start a new project, bootstrap a repo, set up the base structure, or "set up a new project". Spec-driven — builds only the parts the project actually needs.
 ---
 
 # New project scaffolder
@@ -57,8 +57,8 @@ Never hand-write `uv.lock` — it comes from `uv sync`.
 2. **`.claude/settings.json`** — copy `templates/settings.json`, then append the per-project
    security blocks from `reference/structure.md` that apply (DB, Alembic, Docker, protected
    data folder). Name the real data folder — do not invent one.
-3. **Reference image** — copy `assets/ai-project-structure-reference.jpg` into the project's
-   `docs/` so the base-structure diagram travels with every project.
+3. **Reference diagram** — copy `assets/project-structure.svg` into the project's `docs/` so the
+   base-structure diagram travels with the project (a `.png` is alongside it for quick previews).
 
 ## Step 5 — Finish
 

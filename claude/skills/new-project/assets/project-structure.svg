@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1180" viewBox="0 0 1000 1180" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="1000" height="1180" fill="#F7F7F5"/>
+
+  <!-- Header -->
+  <text x="40" y="70" font-size="40" font-weight="700" fill="#1E1E1E">Modern AI Project</text>
+  <text x="42" y="104" font-size="19" fill="#6B6B6B">Base structure &#183; a clean, modular FastAPI-style app</text>
+
+  <!-- File-tree panel -->
+  <rect x="40" y="150" width="462" height="948" rx="16" fill="#1E1E1E" stroke="#333333"/>
+  <circle cx="66" cy="180" r="6" fill="#ED6A5E"/>
+  <circle cx="86" cy="180" r="6" fill="#F4BF4F"/>
+  <circle cx="106" cy="180" r="6" fill="#61C454"/>
+
+  <g font-family="'SF Mono', 'Consolas', 'Liberation Mono', monospace" font-size="19">
+    <!-- folders: amber #E6B450 · files: #D4D4D4 · highlight: #7FD1AE -->
+    <text x="72"  y="221" fill="#E6B450">notebooks/</text>
+    <text x="72"  y="254" fill="#E6B450">src/</text>
+    <text x="104" y="287" fill="#E6B450">db/</text>
+    <text x="104" y="320" fill="#E6B450">models/</text>
+    <text x="104" y="353" fill="#E6B450">repositories/</text>
+    <text x="104" y="386" fill="#E6B450">routers/</text>
+    <text x="104" y="419" fill="#E6B450">schemas/</text>
+    <text x="104" y="452" fill="#7FD1AE" font-weight="700">services/</text>
+    <text x="104" y="485" fill="#D4D4D4">config.py</text>
+    <text x="104" y="518" fill="#D4D4D4">database.py</text>
+    <text x="104" y="551" fill="#D4D4D4">dependencies.py</text>
+    <text x="104" y="584" fill="#D4D4D4">exceptions.py</text>
+    <text x="104" y="617" fill="#D4D4D4">main.py</text>
+    <text x="104" y="650" fill="#D4D4D4">middlewares.py</text>
+    <text x="72"  y="683" fill="#E6B450">static/</text>
+    <text x="72"  y="716" fill="#7FD1AE" font-weight="700">tests/</text>
+    <text x="72"  y="749" fill="#8A8A8A">.env</text>
+    <text x="72"  y="782" fill="#D4D4D4">.env.example</text>
+    <text x="72"  y="815" fill="#D4D4D4">.gitignore</text>
+    <text x="72"  y="848" fill="#D4D4D4">.pre-commit-config.yaml</text>
+    <text x="72"  y="881" fill="#D4D4D4">compose.yml</text>
+    <text x="72"  y="914" fill="#D4D4D4">Dockerfile</text>
+    <text x="72"  y="947" fill="#D4D4D4">Makefile</text>
+    <text x="72"  y="980" fill="#D4D4D4">pyproject.toml</text>
+    <text x="72"  y="1013" fill="#D4D4D4">README.md</text>
+    <text x="72"  y="1046" fill="#8A8A8A">uv.lock</text>
+  </g>
+
+  <!-- Connectors -->
+  <g stroke="#E08A5B" stroke-width="2" stroke-dasharray="4 5" fill="none">
+    <path d="M502 215 H548"/>
+    <path d="M502 446 H548"/>
+    <path d="M502 710 H548"/>
+    <path d="M502 914 H548"/>
+  </g>
+
+  <!-- Callout cards -->
+  <g>
+    <rect x="548" y="176" width="412" height="92" rx="12" fill="#F3E7C8" stroke="#E0B36A"/>
+    <text x="570" y="208" font-size="19" font-weight="700" fill="#3A2E12">notebooks/</text>
+    <text x="570" y="234" font-size="16" fill="#5B4A24">Jupyter for exploration, setup checks,</text>
+    <text x="570" y="255" font-size="16" fill="#5B4A24">and one-off experiments.</text>
+  </g>
+  <g>
+    <rect x="548" y="406" width="412" height="92" rx="12" fill="#F3E7C8" stroke="#E0B36A"/>
+    <text x="570" y="438" font-size="19" font-weight="700" fill="#3A2E12">src/services/</text>
+    <text x="570" y="464" font-size="16" fill="#5B4A24">Your core business logic lives here —</text>
+    <text x="570" y="485" font-size="16" fill="#5B4A24">modular, layered, testable.</text>
+  </g>
+  <g>
+    <rect x="548" y="670" width="412" height="92" rx="12" fill="#F3E7C8" stroke="#E0B36A"/>
+    <text x="570" y="702" font-size="19" font-weight="700" fill="#3A2E12">tests/</text>
+    <text x="570" y="728" font-size="16" fill="#5B4A24">Unit + integration tests, built with</text>
+    <text x="570" y="749" font-size="16" fill="#5B4A24">pytest (fixtures and mocks).</text>
+  </g>
+  <g>
+    <rect x="548" y="872" width="412" height="110" rx="12" fill="#F3E7C8" stroke="#E0B36A"/>
+    <text x="570" y="904" font-size="19" font-weight="700" fill="#3A2E12">compose &#183; Dockerfile &#183; Makefile</text>
+    <text x="570" y="930" font-size="16" fill="#5B4A24">Reproducible infrastructure, versioned</text>
+    <text x="570" y="951" font-size="16" fill="#5B4A24">environments, and a clean developer</text>
+    <text x="570" y="972" font-size="16" fill="#5B4A24">workflow.</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="500" y="1140" text-anchor="middle" font-size="15" fill="#9A9A9A">Base-structure reference &#183; builds only the parts the project needs</text>
+</svg>

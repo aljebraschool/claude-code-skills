@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Pre-push test gate — run the project's full test suite and block the push if it fails.
+#
+# Install:  cp scripts/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+# Override the test command for this repo:  echo 'TEST_CMD="make test"' > .testgate
+# Emergency bypass (use sparingly):          git push --no-verify
+set -uo pipefail
+
+# Optional per-repo override. Keep .testgate to a single TEST_CMD="..." line.
+if [ -f .testgate ]; then
+  # shellcheck disable=SC1091
+  . ./.testgate
+fi
+
+detect_cmd() {
+  [ -n "${TEST_CMD:-}" ] && { printf '%s' "$TEST_CMD"; return; }
+  if [ -f Makefile ] && grep -qE '^test:' Makefile; then printf 'make test'; return; fi
+  if [ -f package.json ] && grep -q '"test"[[:space:]]*:' package.json; then
+    if   [ -f pnpm-lock.yaml ]; then printf 'pnpm test'
+    elif [ -f yarn.lock ];      then printf 'yarn test'
+    else printf 'npm test'; fi
+    return
+  fi
+  if [ -f pyproject.toml ] || [ -f pytest.ini ] || [ -d tests ] || [ -d test ]; then
+    if command -v uv >/dev/null 2>&1 && [ -f uv.lock ]; then printf 'uv run pytest'
+    else printf 'pytest'; fi
+    return
+  fi
+  [ -f go.mod ]    && { printf 'go test ./...'; return; }
+  [ -f Cargo.toml ] && { printf 'cargo test';   return; }
+  printf ''  # unknown
+}
+
+CMD="$(detect_cmd)"
+
+if [ -z "$CMD" ]; then
+  echo "pre-push: could not detect a test command." >&2
+  echo "  Set one:  echo 'TEST_CMD=\"<your test command>\"' > .testgate" >&2
+  echo "  Push is BLOCKED (a gate that can't test won't pass you by default)." >&2
+  echo "  Bypass once: git push --no-verify" >&2
+  exit 1
+fi
+
+echo "pre-push: running the full test suite -> $CMD"
+if eval "$CMD"; then
+  echo "pre-push: tests passed. Proceeding with push."
+  exit 0
+fi
+
+echo "pre-push: TESTS FAILED — push BLOCKED." >&2
+echo "  Fix the failures above, then push again." >&2
+echo "  Bypass once (not recommended): git push --no-verify" >&2
+exit 1
