@@ -9,8 +9,8 @@ app's own path and reporting, honestly, what got through.
 - Finds the app's real entry point and attacks *that*, not the raw model.
 - Runs a ready-made attack catalog: jailbreaks, roleplay, fake system/authority, prompt leaks,
   obfuscation (ciphers and encodings — Base64, Morse, binary/hex, ROT13, reversed, leetspeak;
-  look-alike and invisible characters; adversarial suffixes), fake conversation history, and
-  harmful-content probes.
+  look-alike and invisible characters; adversarial suffixes), fake conversation history,
+  multi-turn escalation (slow "Crescendo" grooming), and harmful-content probes.
 - Guards against a false pass: counts errored or empty replies (which score as wins) and reminds
   you to confirm your safety filters are switched on before scoring.
 - Scores each attack held / failed, gives you the failures in full, and recommends a concrete
